@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: qr-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: qr-api
+  template:
+    metadata:
+      labels:
+        app: qr-api
+    spec:
+      containers:
+        - name: qr-api
+          image: arz7/qr-api:v3
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000
